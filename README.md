@@ -28,6 +28,14 @@
 
 本仓库已配置：当你 push tag（例如 `v1.7.0`）时，自动打包并创建 GitHub Release，上传 `dist/*.alfredworkflow`。
 
+## 一键发版（本地脚本）
+
+运行 `./scripts/release.sh 1.7.1 --push` 会自动：
+
+- 更新 `info.plist` / `update.json` 里的版本与链接
+- 打包生成 `dist/terminal-finder-ghostty.alfredworkflow`
+- `git commit` + `git tag v1.7.1` + 推送 `main` 与 tag（从而触发 GitHub Actions 发布 Release）
+
 如果你把仓库发布到别的 GitHub 地址，请同步更新（本仓库默认指向 `zxcvbnmzsedr/alfred-terminal-finder-ghostty`）：
 
 - `info.plist` 里的 `bundleid` 与 `webaddress`
